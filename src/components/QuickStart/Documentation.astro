@@ -2,29 +2,34 @@
 const links = [
   {
     title:
-      "Свидетельство о государственной регистрации\nпрограммы для ЭВМ в Федеральной службе по\nинтеллектуальной собственности ",
-    href: "",
+      "Свидетельство о государственной регистрации программы для ЭВМ в Федеральной службе по интеллектуальной собственности",
+    href: "/documents/registration-certificate.png",
+    download: "Свидетельство о госрегистрации программы для ЭВМ.png",
   },
   {
-    title: "Функциональное описание",
-    href: "",
+    title: "Инструкция пользователя",
+    href: encodeURI("/documents/Инструкция пользователя.pdf"),
+    target: "_blank",
+    rel: "noopener",
   },
   {
-    title: "Архитектура решения",
-    href: "",
+    title: "Инструкция системных администраторов",
+    href: encodeURI("/documents/Инструкция системных администраторов.pdf"),
+    target: "_blank",
+    rel: "noopener",
   },
 ];
 ---
 
-<div class="container">
+<div class="container" id="documentation">
   <div class="left-column">
-    <h3 class="title" id="documentation">Документация</h3>
+    <h3 class="title">Документация</h3>
     <ul class="list">
       {
-        links.map(({ title, href }) => {
+        links.map(({ title, ...attributes }) => {
           return (
             <li>
-              <a href={href} class="link">
+              <a {...attributes} class="link">
                 {title}
               </a>
             </li>
@@ -34,11 +39,12 @@ const links = [
     </ul>
   </div>
   <div class="right-column">
-    <img src="/images/quickStart/documentation.webp" alt="">
+    <img src="/images/quickStart/documentation.webp" alt="" width="702" height="307" />
   </div>
 
   <style>
     .container {
+      scroll-margin-top: calc(var(--header-height) + 24px);
       display: flex;
       align-items: stretch;
       overflow: hidden;
