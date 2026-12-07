@@ -1,8 +1,7 @@
 ---
-
 ---
 
-<header class="header">
+<header class="header" data-header>
   <a
     href="#"
     class="header__logo-link"
@@ -11,13 +10,35 @@
   >
     <img src="./logo.svg" alt="" class="header__logo" />
   </a>
-  <nav>
+  <button
+    class="burger"
+    type="button"
+    aria-label="Меню"
+    aria-expanded="false"
+    aria-controls="header-nav"
+    data-burger
+  >
+    <span class="burger__line"></span>
+    <span class="burger__line"></span>
+    <span class="burger__line"></span>
+  </button>
+  <nav id="header-nav" class="header__nav" data-nav>
     <ul class="nav">
-      <li><a href="#solutions">Решения</a></li>
-      <li><a href="#space">Рабочее пространство</a></li>
-      <li><a href="#security">Безопасность</a></li>
-      <li><a href="#start">Легкий старт</a></li>
-      <li><a href="#documentation">Документация</a></li>
+      <li>
+        <a href="#solutions" data-nav-link> Решения </a>
+      </li>
+      <li>
+        <a href="#space" data-nav-link> Рабочее пространство </a>
+      </li>
+      <li>
+        <a href="#security" data-nav-link> Безопасность </a>
+      </li>
+      <li>
+        <a href="#start" data-nav-link> Легкий старт </a>
+      </li>
+      <li>
+        <a href="#documentation" data-nav-link> Документация </a>
+      </li>
     </ul>
   </nav>
 </header>
@@ -33,25 +54,99 @@
     min-height: var(--header-height);
     padding: 20px 40px;
     background-color: var(--bg-color);
-    margin: 0 -80px;
+    margin: 0 calc(-1 * var(--page-padding));
   }
-
   .header__logo-link {
     display: inline-flex;
     align-items: center;
   }
-
   .header__logo-link:hover {
     text-decoration: none;
   }
-
   .header__logo {
     display: block;
   }
-
   .nav {
     display: flex;
     gap: 20px;
+  }
+  .burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+  }
+  .burger__line {
+    display: block;
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: var(--text-color-accent-blue);
+    transition: transform .2s ease,opacity .2s ease;
+  }
+  @media (max-width:1279px) {
+    .header {
+      padding: 16px 24px;
+    }
+    .nav {
+      gap: 14px;
+      font-size: 15px;
+    }
+  }
+  @media (max-width:1023px) {
+    .header {
+      padding: 12px var(--page-padding);
+    }
+    .burger {
+      display: flex;
+    }
+    .header__nav {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: none;
+      padding: 8px var(--page-padding) 24px;
+      background-color: var(--bg-color);
+      border-bottom: 1px solid #3b82f640;
+    }
+    .header__nav.is-open {
+      display: block;
+    }
+    .nav {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav a {
+      display: block;
+      width: 100%;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .nav li+li {
+      border-top: 1px solid #ffffff14;
+    }
+    .burger.is-open .burger__line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .burger.is-open .burger__line:nth-child(2) {
+      opacity: 0;
+    }
+    .burger.is-open .burger__line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+  @media (max-width:767px) {
+    .header__logo {
+      width: 150px;
+      height: auto;
+    }
   }
 </style>
 
@@ -67,4 +162,44 @@
       window.scrollTo({ top: 0 });
     });
   });
+
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const burger = header?.querySelector("[data-burger]");
+  const nav = header?.querySelector("[data-nav]");
+
+  if (burger && nav) {
+    const setOpen = (isOpen: boolean) => {
+      nav.classList.toggle("is-open", isOpen);
+      burger.classList.toggle("is-open", isOpen);
+      burger.setAttribute("aria-expanded", String(isOpen));
+    };
+
+    burger.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("is-open"));
+    });
+
+    nav.querySelectorAll("[data-nav-link]").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !header?.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    });
+
+    window
+      .matchMedia("(min-width: 1024px)")
+      .addEventListener("change", (event) => {
+        if (event.matches) {
+          setOpen(false);
+        }
+      });
+  }
 </script>

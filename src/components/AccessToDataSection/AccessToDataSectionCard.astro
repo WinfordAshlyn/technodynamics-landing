@@ -21,21 +21,50 @@ const { icon, name } = Astro.props;
       font-size: 14px;
       color: var(--text-color-accent-blue);
       border: 1px solid transparent;
-      background:
-        linear-gradient(180deg, #09154566 40%, #010619 100%) padding-box,
-        linear-gradient(#010619, #010619) padding-box,
-        linear-gradient(
-            90deg,
-            #0036a8 0%,
-            #001020 14.29%,
-            #0052ff 28.57%,
-            #769fff 42.86%,
-            #0c41b4 57.14%,
-            #0052ff 71.43%,
-            #0649d8 85.71%,
-            #0c41b4 100%
-          )
-          border-box;
+      background: linear-gradient(180deg,#09154566 40%,#010619) padding-box,linear-gradient(#010619,#010619) padding-box,linear-gradient(90deg,#0036a8,#001020,#0052ff,#769fff,#0c41b4,#0052ff,#0649d8,#0c41b4) border-box;
+    }
+    @media (max-width: 1279px) {
+      .card {
+        min-width: 0;
+        column-gap: 10px;
+        padding: 14px 12px;
+      }
+    }
+    @media (max-width: 767px) {
+      .card {
+        height: 100%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 6px;
+        text-align: center;
+      }
+
+      .card img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+    }
+
+    @media (max-width:479px) {
+      .card {
+        font-size: 13px;
+      }
+
+      .name {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 389px) {
+      .card {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        text-align: left;
+      }
     }
   </style>
 </div>

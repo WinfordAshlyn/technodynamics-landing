@@ -145,5 +145,74 @@ const cards = [
       gap: 16px;
       width: 100%;
     }
+    @media (max-width:1279px) {
+      .hero__inner {
+        padding: 16vh 0 8vh;
+      }
+      .hero__footer {
+        row-gap: 48px;
+      }
+      .card-wrapper {
+        display: grid;
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        gap: 24px 20px;
+      }
+    }
+    @media (max-width:1023px) {
+      .hero__inner {
+        padding: 13vh 0 7vh;
+      }
+      .hero__background img {
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% 20%;
+        opacity: .32;
+      }
+      .hero__background:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg,#010619e6,#01061999 45%,#010619);
+      }
+      .hero__title {
+        margin-bottom: 28px;
+      }
+      .hero__footer {
+        row-gap: 40px;
+        padding-top: 48px;
+      }
+      .card-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 28px 20px;
+      }
+    }
+    @media (max-width:767px) {
+      .hero__inner {
+        padding: 8vh 0 6vh;
+      }
+      .hero__title br,.hero__paragraph br {
+        display: none;
+      }
+      .hero__footer {
+        row-gap: 32px;
+        padding-top: 36px;
+        align-items: stretch;
+      }
+      .actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card-wrapper {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px 16px;
+      }
+    }
+    @media (max-width:479px) {
+      .card-wrapper {
+        grid-template-columns: minmax(0,1fr);
+        gap: 16px;
+      }
+    }
   </style>
 </section>

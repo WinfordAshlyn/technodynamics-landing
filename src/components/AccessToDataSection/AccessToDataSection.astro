@@ -56,12 +56,10 @@ const advanteges = [
       flex-direction: column;
       row-gap: 100px;
     }
-
     .title {
       text-transform: uppercase;
       text-align: center;
     }
-
     .advanteges {
       display: flex;
       align-items: stretch;
@@ -69,11 +67,30 @@ const advanteges = [
       width: 100%;
       z-index: 2;
     }
-
-    .advanteges > li {
+    .advanteges>li {
       display: flex;
       flex: 1 1 0;
       min-width: 0;
+    }
+    @media (max-width:1279px) {
+      .section {
+        row-gap: 72px;
+      }
+    }
+    @media (max-width:1023px) {
+      .section {
+        row-gap: 56px;
+      }
+      .advanteges {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+      }
+    }
+    @media (max-width:599px) {
+      .advanteges {
+        grid-template-columns: minmax(0,1fr);
+      }
     }
   </style>
 </section>

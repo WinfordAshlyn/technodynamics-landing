@@ -30,33 +30,23 @@ const { icon, title, points } = Astro.props as CardProps;
       padding-top: 60px;
       padding-inline: 50px;
       border-top: 1px solid transparent;
-      border-image: linear-gradient(
-          90deg,
-          #3b82f600 0%,
-          #3b82f680 50%,
-          #3b82f600 100%
-        )
-        1;
+      border-image: linear-gradient(90deg,#3b82f600,#3b82f680,#3b82f600) 1;
     }
-
     .text-container {
       max-width: 320px;
       display: flex;
       flex-direction: column;
       row-gap: 16px;
     }
-
     .title {
       text-align: center;
       color: var(--text-color-accent-blue);
     }
-
     .card__list {
       display: flex;
       flex-direction: column;
       row-gap: 8px;
     }
-
     .image-container {
       width: 80px;
       height: 80px;
@@ -66,27 +56,12 @@ const { icon, title, points } = Astro.props as CardProps;
       position: absolute;
       top: 0;
       right: 50%;
-      transform: translate(50%, -50%);
+      transform: translate(50%,-50%);
       border: 1px solid transparent;
-      background:
-        linear-gradient(180deg, #09154566 40%, #010619 100%) padding-box,
-        linear-gradient(#010619, #010619) padding-box,
-        linear-gradient(
-            90deg,
-            #0036a8 0%,
-            #001020 14.29%,
-            #0052ff 28.57%,
-            #769fff 42.86%,
-            #0c41b4 57.14%,
-            #0052ff 71.43%,
-            #0649d8 85.71%,
-            #0c41b4 100%
-          )
-          border-box;
+      background: linear-gradient(180deg,#09154566 40%,#010619) padding-box,linear-gradient(#010619,#010619) padding-box,linear-gradient(90deg,#0036a8,#001020,#0052ff,#769fff,#0c41b4,#0052ff,#0649d8,#0c41b4) border-box;
       border-radius: 50%;
     }
-
-    .point::before {
+    .point:before {
       content: "";
       flex: 0 0 4px;
       width: 4px;
@@ -94,7 +69,6 @@ const { icon, title, points } = Astro.props as CardProps;
       background-color: var(--text-color-accent-blue);
       border-radius: 50%;
     }
-
     .point {
       display: flex;
       align-items: center;
@@ -102,6 +76,36 @@ const { icon, title, points } = Astro.props as CardProps;
       color: var(--text-color-secondary);
       font-size: 14px;
       line-height: 1.3;
+    }
+    @media (max-width:1279px) {
+      .card {
+        padding-top: 52px;
+        padding-inline: 24px;
+      }
+    }
+    @media (max-width:1023px) {
+      .card {
+        justify-content: center;
+        padding-inline: 16px;
+      }
+      .text-container {
+        max-width: 480px;
+        width: 100%;
+      }
+    }
+    @media (max-width:767px) {
+      .card {
+        padding-top: 46px;
+        padding-inline: 0;
+      }
+      .image-container {
+        width: 64px;
+        height: 64px;
+      }
+      .image-container img {
+        width: 32px;
+        height: 32px;
+      }
     }
   </style>
 </article>
