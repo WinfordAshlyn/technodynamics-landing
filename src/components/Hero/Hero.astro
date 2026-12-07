@@ -1,5 +1,7 @@
 ---
 import Card from "./HeroFooterCard.astro";
+import DemoVersion from "./DemoVersion.astro";
+import ProductVideoModal from "./ProductVideoModal.astro";
 import Button from "../shared/Button.astro";
 
 const cards = [
@@ -56,11 +58,15 @@ const cards = [
 
     <footer class="hero__footer">
       <div class="actions">
-        <Button href="" variant="contained" download
-          >Запросить демонстрацию</Button
+        <ProductVideoModal />
+        <Button
+          href="/media/mp-sed-presentation.pdf"
+          variant="outlined"
+          download="Технодинамика — МП СЭД.pdf"
         >
-        <Button href="" variant="outlined" download>Скачать презентацию</Button
-        >
+          Скачать презентацию
+        </Button>
+        <DemoVersion />
       </div>
       <ul class="card-wrapper">
         {
@@ -103,6 +109,7 @@ const cards = [
 
       display: flex;
       flex-direction: column;
+      row-gap: 24px;
     }
 
     .hero__content {
@@ -134,7 +141,9 @@ const cards = [
 
     .actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
+      width: 100%;
     }
   </style>
 </section>

@@ -1,0 +1,88 @@
+---
+import Button from "../shared/Button.astro";
+---
+
+<Button variant="contained" aria-haspopup="dialog" aria-controls="product-video-dialog">
+  О продукте
+</Button>
+
+<dialog id="product-video-dialog" class="video-dialog" aria-label="Видео о продукте">
+  <form class="video-dialog__actions" method="dialog">
+    <button class="video-dialog__close" type="submit" aria-label="Закрыть видео" autofocus>×</button>
+  </form>
+  <video
+    class="video-dialog__player"
+    src="/media/product-video.mp4"
+    controls
+    playsinline
+    preload="none"
+  ></video>
+</dialog>
+
+<script>
+  import { closeOnBackdrop } from "../shared/closeOnBackdrop";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#product-video-dialog");
+  const trigger = document.querySelector<HTMLButtonElement>(
+    '[aria-controls="product-video-dialog"]',
+  );
+  const video = dialog?.querySelector("video");
+
+  if (dialog && trigger && video) {
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+    dialog.addEventListener("close", () => video.pause());
+    closeOnBackdrop(dialog);
+  }
+</script>
+
+<style>
+  :global(body:has(#product-video-dialog[open])) {
+    overflow: hidden;
+  }
+
+  .video-dialog {
+    width: min(1100px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .video-dialog::backdrop {
+    background: #010619e6;
+    backdrop-filter: blur(4px);
+  }
+
+  .video-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .video-dialog__close {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-color-primary);
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .video-dialog__close:hover {
+    color: var(--text-color-accent-blue);
+  }
+
+  .video-dialog__player {
+    width: 100%;
+    max-height: min(80vh, calc(100vh - 80px));
+    border: 1px solid #3b82f640;
+    border-radius: 16px;
+    background: #000;
+  }
+</style>

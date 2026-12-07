@@ -1,0 +1,200 @@
+---
+import Button from "../shared/Button.astro";
+
+const versions = [
+  { bits: 64, publicUrl: "https://disk.yandex.ru/d/AP162H3aLWA7WA" },
+  { bits: 32, publicUrl: "https://disk.yandex.ru/d/CrL9RcPamBCFlQ" },
+];
+---
+
+<Button variant="outlined" aria-haspopup="dialog" aria-controls="demo-version-dialog">
+  Демо версия
+</Button>
+
+<dialog
+  id="demo-version-dialog"
+  class="dialog"
+  aria-labelledby="demo-version-title"
+  aria-describedby="demo-version-description"
+>
+  <div class="dialog__header">
+    <h2 id="demo-version-title" class="dialog__title">Демо версия</h2>
+    <form method="dialog">
+      <button class="dialog__close" type="submit" aria-label="Закрыть" autofocus>×</button>
+    </form>
+  </div>
+  <p id="demo-version-description" class="dialog__description">
+    Скачайте и установите на мобильное устройство под управлением ОС «Аврора»
+    версию приложения, соответствующую архитектуре устройства (32- или 64-разрядную)
+  </p>
+  <div class="dialog__actions">
+    {versions.map(({ bits, publicUrl }) => (
+      <div data-demo-download={publicUrl} data-demo-bits={bits}>
+        <Button variant="outlined">Скачать версию ({bits}-бит)</Button>
+        <iframe
+          title={`Скачивание ${bits}-битной демоверсии`}
+          hidden
+          sandbox="allow-downloads"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    ))}
+  </div>
+  <p class="dialog__status" role="status" data-demo-status></p>
+</dialog>
+<p class="demo-status" role="status" data-demo-status></p>
+
+<script>
+  import { closeOnBackdrop } from "../shared/closeOnBackdrop";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#demo-version-dialog");
+  const trigger = document.querySelector<HTMLButtonElement>(
+    '[aria-controls="demo-version-dialog"]',
+  );
+  if (dialog && trigger) {
+    closeOnBackdrop(dialog);
+
+    const messages = document.querySelectorAll<HTMLElement>("[data-demo-status]");
+    const showError = (message: string) => {
+      messages.forEach((status) => { status.textContent = message; });
+    };
+    const prepareDownloads: Array<() => Promise<string | null>> = [];
+
+    dialog.querySelectorAll<HTMLElement>("[data-demo-download]").forEach((version) => {
+      const button = version.querySelector("button");
+      const frame = version.querySelector("iframe");
+      const { demoDownload, demoBits } = version.dataset;
+      if (!button || !frame || !demoDownload) return;
+
+      const endpoint = new URL("https://cloud-api.yandex.net/v1/disk/public/resources/download");
+      endpoint.searchParams.set("public_key", demoDownload);
+
+      let readyLink: { href: string; expiresAt: number } | undefined;
+      let pendingLink: Promise<string | null> | undefined;
+
+      const requestLink = async () => {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 15_000);
+
+        try {
+          const response = await fetch(endpoint, { signal: controller.signal });
+          if (!response.ok) throw new Error("Download link unavailable");
+          const { href } = await response.json();
+          if (typeof href !== "string" || new URL(href).protocol !== "https:") {
+            throw new Error("Invalid download link");
+          }
+
+          readyLink = { href, expiresAt: Date.now() + 60_000 };
+          return href;
+        } catch {
+          return null;
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      };
+
+      const prepareLink = () => {
+        if (readyLink && readyLink.expiresAt > Date.now()) {
+          return Promise.resolve(readyLink.href);
+        }
+        pendingLink ??= requestLink().finally(() => { pendingLink = undefined; });
+        return pendingLink;
+      };
+      prepareDownloads.push(prepareLink);
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        showError("");
+
+        try {
+          const href = await prepareLink();
+          if (href) {
+            readyLink = undefined;
+            frame.src = href;
+          } else {
+            showError(`Не удалось начать скачивание (${demoBits}-бит). Попробуйте ещё раз.`);
+          }
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      prepareDownloads.forEach((prepare) => { void prepare(); });
+    });
+  }
+</script>
+
+<style>
+  .dialog {
+    width: min(540px, calc(100% - 32px));
+    padding: clamp(20px, 5vw, 32px);
+    border: 1px solid #3b82f680;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #091545, var(--bg-color));
+    color: var(--text-color-primary);
+  }
+
+  .dialog::backdrop {
+    background: #010619c9;
+  }
+
+  .dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .dialog__title {
+    font-size: 28px;
+  }
+
+  .dialog__close {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #3b82f680;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-primary);
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .dialog__close:hover {
+    background: #3b82f633;
+  }
+
+  .dialog__description {
+    color: var(--text-color-secondary);
+    line-height: 1.5;
+  }
+
+  .dialog__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .dialog__status,
+  .demo-status {
+    color: var(--text-color-secondary);
+    line-height: 1.5;
+  }
+
+  .dialog__status:not(:empty) {
+    margin-top: 16px;
+  }
+
+  .demo-status {
+    flex-basis: 100%;
+  }
+
+  .demo-status:empty {
+    display: none;
+  }
+</style>

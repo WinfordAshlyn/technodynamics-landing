@@ -4,8 +4,11 @@ interface Props {
   type?: "button" | "submit" | "reset";
   href?: string;
   download?: string | boolean;
+  disabled?: boolean;
   class?: string;
   variant?: "contained" | "outlined" | "text";
+  "aria-controls"?: string;
+  "aria-haspopup"?: "dialog";
 }
 
 const {
@@ -13,20 +16,29 @@ const {
   type = "button",
   href,
   download,
+  disabled,
   class: buttonClass,
   variant = "contained",
+  ...attributes
 } = Astro.props;
 ---
 
 {
   href !== undefined ? (
-    <a href={href} download={download} class:list={["button", variant, buttonClass]}>
+    <a
+      {...attributes}
+      href={href}
+      download={download}
+      class:list={["button", variant, buttonClass]}
+    >
       <slot />
     </a>
   ) : (
     <button
+      {...attributes}
       onClick={onClick}
       type={type}
+      disabled={disabled}
       class:list={["button", variant, buttonClass]}
     >
       <slot />
@@ -48,6 +60,7 @@ const {
     padding: 12px 0;
     border-radius: 100px;
     width: 286px;
+    max-width: 100%;
     border: 1px solid transparent;
     box-sizing: border-box;
   }
@@ -70,7 +83,7 @@ const {
       linear-gradient(90deg, #3d80ff 0%, #003dbe 100%) border-box;
   }
 
-  .outlined:hover {
+  .outlined:not(:disabled):hover {
     color: var(--text-color-accent-blue-hover);
     padding: 11px 0;
     border-width: 2px;
@@ -78,5 +91,9 @@ const {
       linear-gradient(#000f26b2, #000f26b2) padding-box,
       linear-gradient(var(--bg-color), var(--bg-color)) padding-box,
       linear-gradient(90deg, #3d80ff 0%, #003dbe 100%) border-box;
+  }
+  .button:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 </style>
